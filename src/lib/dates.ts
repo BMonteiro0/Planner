@@ -37,6 +37,13 @@ export function formatLongDate(date: Date): string {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
+const monthYear = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' })
+
+export function formatMonthYear(date: Date): string {
+  const text = monthYear.format(date)
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
 export function formatShortDate(date: Date): string {
   return shortDate.format(date).replace('.', '')
 }

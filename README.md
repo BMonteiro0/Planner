@@ -22,14 +22,28 @@ Outros comandos: `npm run build` (gera `dist/`), `npm run preview`, `npm run lin
 npm start   # gera a versão otimizada e serve em http://localhost:5173
 ```
 
-Use sempre `http://localhost:5173`. Os logins da Microsoft e do Google só aceitam os endereços cadastrados neles, e o Google só aceita `localhost` ou um endereço HTTPS.
+Neste PC, use `http://localhost:5173`. Os logins da Microsoft e do Google só aceitam os endereços cadastrados neles, e só aceitam `localhost` ou HTTPS.
+
+### Acesso pelo Tailscale (PC e celular)
+
+Com o Planner rodando, publique-o só dentro da sua rede Tailscale, com HTTPS:
+
+```bash
+tailscale serve --bg 5173
+tailscale serve status    # mostra o endereço https://<nome-do-pc>.<tailnet>.ts.net
+```
+
+- Use `serve`, nunca `funnel`: o `funnel` abre o app para a internet.
+- O Vite já aceita endereços `.ts.net` (`allowedHosts` em `vite.config.ts`).
+- Cadastre também o endereço `.ts.net` nos provedores: `https://<nome-do-pc>.<tailnet>.ts.net/redirect.html` na Microsoft (SPA) e `https://<nome-do-pc>.<tailnet>.ts.net` nas origens JavaScript do Google.
+- Os cursos ficam salvos no navegador de cada aparelho. Por enquanto, o que você cadastra no PC não aparece no celular.
 
 ## O que já funciona
 
 | Módulo | Situação |
 | --- | --- |
 | Início | Agenda de hoje e amanhã, semana, cursos em andamento, atalho financeiro |
-| Calendário | Semana com navegação; conecta Microsoft (Teams/Outlook) e Google Calendar, somente leitura |
+| Calendário | Visão de mês (com painel do dia) e de semana; conecta Microsoft (Teams/Outlook) e Google Calendar, somente leitura |
 | Cursos | Cadastro, abas Em andamento / Quero fazer / Concluídos, progresso de 0 a 100% |
 | Financeiro | Link para o seu app, definido em `VITE_FINANCE_URL` |
 | Módulos | Lista dos módulos ativos e dos próximos |

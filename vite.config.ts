@@ -7,8 +7,9 @@ export default defineConfig({
   plugins: [react()],
   // Mesma porta no desenvolvimento e no modo servidor: os logins da Microsoft e do Google
   // só aceitam os endereços cadastrados (http://localhost:5173).
-  server: { port: 5173, strictPort: true },
-  preview: { port: 5173, strictPort: true },
+  // allowedHosts: aceita o endereço HTTPS do Tailscale (tailscale serve → https://<pc>.<tailnet>.ts.net).
+  server: { port: 5173, strictPort: true, allowedHosts: ['.ts.net'] },
+  preview: { port: 5173, strictPort: true, allowedHosts: ['.ts.net'] },
   build: {
     rollupOptions: {
       input: {
