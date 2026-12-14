@@ -16,6 +16,14 @@ npm run dev                  # http://localhost:5173
 
 Outros comandos: `npm run build` (gera `dist/`), `npm run preview`, `npm run lint`.
 
+### Usando este PC como servidor
+
+```bash
+npm start   # gera a versão otimizada e serve em http://localhost:5173
+```
+
+Use sempre `http://localhost:5173`. Os logins da Microsoft e do Google só aceitam os endereços cadastrados neles, e o Google só aceita `localhost` ou um endereço HTTPS.
+
 ## O que já funciona
 
 | Módulo | Situação |

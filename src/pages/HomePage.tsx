@@ -47,7 +47,10 @@ export function HomePage() {
       <header className="page-header">
         <div className="titles">
           <p className="muted small">{formatLongDate(now)}</p>
-          <h1 className="page-title">{greeting(now)}.</h1>
+          <h1 className="page-title">
+            {greeting(now)}
+            {config.userName ? `, ${config.userName}` : ''}.
+          </h1>
           <p className="muted">{summary}</p>
         </div>
         <div className="actions">

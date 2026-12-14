@@ -14,4 +14,5 @@ export const config = {
     clientId: clean(env.VITE_GOOGLE_CLIENT_ID),
   },
   financeUrl: clean(env.VITE_FINANCE_URL),
+  userName: clean(env.VITE_USER_NAME),
 }
