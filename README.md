@@ -1,0 +1,74 @@
+# Planner
+
+Planner pessoal em tema escuro que reúne calendário (Teams + Google Calendar), progresso de cursos e um atalho para o app financeiro. A estrutura de módulos permite adicionar novas funcionalidades depois.
+
+Visual: Opção A ("Modern + Clean"). Títulos em IBM Plex Serif, texto em Roboto, números em JetBrains Mono, cor principal `#553F83`.
+
+## Rodando localmente
+
+Requer Node.js 20+.
+
+```bash
+npm install
+cp .env.example .env.local   # depois preencha os valores
+npm run dev                  # http://localhost:5173
+```
+
+Outros comandos: `npm run build` (gera `dist/`), `npm run preview`, `npm run lint`.
+
+## O que já funciona
+
+| Módulo | Situação |
+| --- | --- |
+| Início | Agenda de hoje e amanhã, semana, cursos em andamento, atalho financeiro |
+| Calendário | Semana com navegação; conecta Microsoft (Teams/Outlook) e Google Calendar, somente leitura |
+| Cursos | Cadastro, abas Em andamento / Quero fazer / Concluídos, progresso de 0 a 100% |
+| Financeiro | Link para o seu app, definido em `VITE_FINANCE_URL` |
+| Módulos | Lista dos módulos ativos e dos próximos |
+
+Os cursos ficam salvos no `localStorage` do navegador (`src/features/courses/store.ts`). Os calendários são lidos ao vivo e nada é enviado a nenhum servidor próprio.
+
+## Configurando a sincronização de calendários
+
+### Microsoft Teams / Outlook
+
+As reuniões do Teams ficam no calendário do Outlook, lido pelo Microsoft Graph.
+
+1. Acesse o [portal do Microsoft Entra](https://entra.microsoft.com) › **App registrations** › **New registration**.
+2. Em **Supported account types**, escolha a opção que inclui contas de trabalho e pessoais (ou só o seu tenant).
+3. Em **Redirect URI**, escolha a plataforma **Single-page application (SPA)** e informe `http://localhost:5173/redirect.html`.
+4. Em **API permissions**, confirme `User.Read` e adicione `Calendars.Read` (Microsoft Graph, delegated).
+5. Copie o **Application (client) ID** para `VITE_MS_CLIENT_ID` no `.env.local`.
+
+> Algumas empresas exigem que o administrador aprove apps de terceiros. Se o login mostrar "precisa de aprovação do administrador", peça ao TI ou use um tenant próprio.
+
+### Google Calendar
+
+1. No [Google Cloud Console](https://console.cloud.google.com), crie um projeto e ative a **Google Calendar API**.
+2. Configure a **tela de consentimento OAuth**. Enquanto o app estiver em modo de teste, adicione seu e-mail como usuário de teste.
+3. Em **Credentials** › **Create credentials** › **OAuth client ID**, escolha o tipo **Web application**.
+4. Em **Authorized JavaScript origins**, adicione `http://localhost:5173`.
+5. Copie o **Client ID** para `VITE_GOOGLE_CLIENT_ID` no `.env.local`.
+
+O acesso ao Google dura cerca de 1 hora por sessão. Quando expira, o Planner mostra **Reconectar**.
+
+Ao publicar o app em outro endereço, adicione esse endereço nos dois provedores (redirect URI na Microsoft, origem JavaScript no Google).
+
+## Estrutura
+
+```
+src/
+  modules/registry.ts        módulos do menu (adicione novos aqui)
+  pages/                     uma página por módulo
+  features/calendar/         contexto, tipos e provedores (microsoft.ts, google.ts)
+  features/courses/store.ts  dados dos cursos
+  components/                Sidebar, Icon, EventList
+  index.css                  tokens de design e estilos
+redirect.html                página de retorno do login da Microsoft
+```
+
+### Adicionando um módulo
+
+1. Crie a página em `src/pages/MeuModuloPage.tsx`.
+2. Adicione uma entrada em `src/modules/registry.ts` (`kind: 'internal'`, `path`, `icon`).
+3. Registre a rota em `src/App.tsx`.
