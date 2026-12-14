@@ -25,3 +25,6 @@ dist-ssr
 
 # Claude Code (configurações locais)
 .claude/settings.local.json
+
+# Dados do Planner (cursos) — ficam só neste PC
+data/

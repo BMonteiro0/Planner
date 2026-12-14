@@ -36,7 +36,7 @@ tailscale serve status    # mostra o endereço https://<nome-do-pc>.<tailnet>.ts
 - Use `serve`, nunca `funnel`: o `funnel` abre o app para a internet.
 - O Vite já aceita endereços `.ts.net` (`allowedHosts` em `vite.config.ts`).
 - Cadastre também o endereço `.ts.net` nos provedores: `https://<nome-do-pc>.<tailnet>.ts.net/redirect.html` na Microsoft (SPA) e `https://<nome-do-pc>.<tailnet>.ts.net` nas origens JavaScript do Google.
-- Os cursos ficam salvos no navegador de cada aparelho. Por enquanto, o que você cadastra no PC não aparece no celular.
+- Os cursos ficam no PC: o que você cadastra no celular aparece no computador, e vice-versa. A tela recarrega ao voltar para o app e a cada minuto.
 
 ## O que já funciona
 
@@ -48,7 +48,7 @@ tailscale serve status    # mostra o endereço https://<nome-do-pc>.<tailnet>.ts
 | Financeiro | Link para o seu app, definido em `VITE_FINANCE_URL` |
 | Módulos | Lista dos módulos ativos e dos próximos |
 
-Os cursos ficam salvos no `localStorage` do navegador (`src/features/courses/store.ts`). Os calendários são lidos ao vivo e nada é enviado a nenhum servidor próprio.
+Os cursos ficam salvos neste PC, em `data/courses.json` (fora do git), pela API `/api/courses` que o próprio Vite serve em `npm run dev` e `npm start` (`server/courses-api.ts`). Assim o PC e o celular veem a mesma lista. A cada gravação a versão anterior fica em `data/courses.backup.json`. Os calendários são lidos ao vivo, direto da Microsoft e do Google.
 
 ## Configurando a sincronização de calendários
 
@@ -83,7 +83,8 @@ src/
   modules/registry.ts        módulos do menu (adicione novos aqui)
   pages/                     uma página por módulo
   features/calendar/         contexto, tipos e provedores (microsoft.ts, google.ts)
-  features/courses/store.ts  dados dos cursos
+  features/courses/store.ts  dados dos cursos (cliente da API)
+server/courses-api.ts        API dos cursos, grava em data/courses.json
   components/                Sidebar, Icon, EventList
   index.css                  tokens de design e estilos
 redirect.html                página de retorno do login da Microsoft

@@ -6,7 +6,9 @@ import {
   removeCourse,
   statusLabels,
   updateCourse,
+  syncCourses,
   useCourses,
+  useCoursesSync,
   type Course,
   type CourseStatus,
 } from '../features/courses/store'
@@ -166,6 +168,7 @@ function CourseCard({ course }: { course: Course }) {
 
 export function CoursesPage() {
   const courses = useCourses()
+  const sync = useCoursesSync()
   const [params, setParams] = useSearchParams()
   const tabParam = params.get('aba')
   const active: CourseStatus = isTab(tabParam) ? tabParam : 'doing'
@@ -180,10 +183,21 @@ export function CoursesPage() {
         <div className="titles">
           <p className="muted small">
             {courses.length} {courses.length === 1 ? 'curso cadastrado' : 'cursos cadastrados'}
+            {sync.status === 'ok' && ' · salvos no PC'}
+            {sync.status === 'loading' && ' · sincronizando…'}
           </p>
           <h1 className="page-title">Cursos</h1>
         </div>
       </header>
+
+      {sync.status === 'error' && (
+        <div className="alert" role="alert" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+          <span style={{ flex: '1 1 240px' }}>{sync.message}</span>
+          <button type="button" className="btn" onClick={() => void syncCourses()}>
+            Tentar novamente
+          </button>
+        </div>
+      )}
 
       <NewCourseForm key={active} defaultStatus={active === 'done' ? 'doing' : active} autoFocus={focusForm} onDone={select} />
 
