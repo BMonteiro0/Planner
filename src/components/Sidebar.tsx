@@ -75,7 +75,7 @@ export function Sidebar() {
             </div>
           )
         })}
-        <Link to="/calendario#conexoes" className="small">
+        <Link to="/calendario#conexoes" className="text-link">
           Gerenciar conexões
         </Link>
       </section>

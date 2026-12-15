@@ -37,6 +37,10 @@
   --space-32: 32px;
   --space-48: 48px;
 
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+
   --radius-8: 8px;
   --radius-12: 12px;
   --control-height: 44px;
@@ -92,6 +96,20 @@ a:hover {
   }
 }
 
+/* Entrada única ao abrir a página */
+[data-enter] {
+  animation: enter 480ms var(--ease-out) both;
+}
+[data-enter] ~ * {
+  animation: enter 480ms 80ms var(--ease-out) both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -140,6 +158,12 @@ a:hover {
   .main {
     padding: var(--space-24) var(--space-16);
   }
+  .page-header .actions {
+    width: 100%;
+  }
+  .page-header .actions .btn {
+    flex: 1 1 auto;
+  }
 }
 
 .brand {
@@ -176,6 +200,9 @@ a:hover {
   color: var(--color-text-muted);
   text-decoration: none;
   font-size: var(--text-14);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 .nav-link:hover {
   background: var(--color-surface);
@@ -314,11 +341,20 @@ a:hover {
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
-.btn:hover {
+.btn:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--color-surface-hover);
   border-color: #4a4a4a;
   color: var(--color-text-strong);
+  transform: translateY(-1px);
+}
+.btn:active:not(:disabled, [aria-disabled='true']) {
+  transform: translateY(0) scale(0.98);
 }
 .btn:disabled,
 .btn[aria-disabled='true'] {
@@ -330,8 +366,10 @@ a:hover {
   border-color: var(--color-primary);
   color: #ffffff;
 }
-.btn.primary:hover {
+.btn.primary:hover:not(:disabled, [aria-disabled='true']) {
   background: #634a96;
+  border-color: #634a96;
+  color: #ffffff;
 }
 .btn.danger {
   color: var(--color-danger-text);
@@ -342,6 +380,35 @@ a:hover {
 }
 .btn.block {
   width: 100%;
+}
+
+/* Link solto (fora de texto corrido): alvo de 44px e sublinhado que se desenha no hover */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  margin: 0 calc(-1 * var(--space-4));
+  font-size: var(--text-14);
+  color: var(--color-primary-text);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--color-border-strong), var(--color-border-strong));
+  background-size:
+    0 1px,
+    calc(100% - 2 * var(--space-4)) 1px;
+  background-position:
+    var(--space-4) calc(50% + 0.75em),
+    var(--space-4) calc(50% + 0.75em);
+  background-repeat: no-repeat;
+  transition:
+    background-size var(--duration-base) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+.text-link:hover {
+  color: var(--color-text-strong);
+  background-size:
+    calc(100% - 2 * var(--space-4)) 1px,
+    calc(100% - 2 * var(--space-4)) 1px;
 }
 
 .link-btn {
@@ -444,7 +511,7 @@ a:hover {
 .card-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-16);
 }
 .card-title {
@@ -610,6 +677,20 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
+  min-height: var(--control-height);
+  padding: var(--space-8);
+  margin: 0 calc(-1 * var(--space-8));
+  border-radius: var(--radius-8);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.course-mini:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-strong);
+}
+.course-mini .progress > span {
+  transition: width var(--duration-base) var(--ease-out);
 }
 .course-mini .row {
   display: flex;
@@ -621,7 +702,7 @@ a:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: var(--space-16);
+  padding-top: var(--space-8);
   border-top: 1px solid var(--color-border);
   font-size: var(--text-14);
   color: var(--color-text-muted);

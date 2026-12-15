@@ -44,7 +44,7 @@ export function HomePage() {
 
   return (
     <>
-      <header className="page-header">
+      <header className="page-header" data-enter>
         <div className="titles">
           <p className="muted small">{formatLongDate(now)}</p>
           <h1 className="page-title">
@@ -73,7 +73,7 @@ export function HomePage() {
             <h2 id="agenda-t" className="card-title">
               Agenda
             </h2>
-            <Link to="/calendario" className="small">
+            <Link to="/calendario" className="text-link">
               Ver calendário
             </Link>
           </div>
@@ -134,8 +134,8 @@ export function HomePage() {
               <h2 id="cursos-t" className="card-title">
                 Cursos
               </h2>
-              <Link to="/cursos" className="small">
-                Todos
+              <Link to="/cursos" className="text-link">
+                Ver cursos
               </Link>
             </div>
             {doing.length === 0 ? (
@@ -148,7 +148,7 @@ export function HomePage() {
               </div>
             ) : (
               doing.slice(0, 3).map((course) => (
-                <div key={course.id} className="course-mini">
+                <Link key={course.id} to="/cursos" className="course-mini">
                   <div className="row">
                     <span>{course.title}</span>
                     <span className="mono muted">{course.progress}%</span>
@@ -163,14 +163,14 @@ export function HomePage() {
                   >
                     <span style={{ width: `${course.progress}%` }} />
                   </div>
-                </div>
+                </Link>
               ))
             )}
             <div className="divider-row">
               <span>
                 Quero fazer · {wishlistCount} {wishlistCount === 1 ? 'curso' : 'cursos'}
               </span>
-              <Link to="/cursos?aba=wishlist">Ver lista</Link>
+              <Link to="/cursos?aba=wishlist" className="text-link">Ver lista</Link>
             </div>
           </section>
 
@@ -208,7 +208,7 @@ export function HomePage() {
         </span>
         <div className="text">
           <h2 id="mod-t">Espaço para o próximo módulo</h2>
-          <p className="muted small">Hábitos, metas ou leituras: o planner cresce junto com você.</p>
+          <p className="muted small">Hábitos, metas ou leituras: escolha o que entra no Planner a seguir.</p>
         </div>
         <Link to="/modulos" className="btn">
           Escolher módulo
