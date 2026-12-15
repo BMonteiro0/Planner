@@ -254,10 +254,10 @@ export function CalendarPage() {
 
   return (
     <>
-      <header className="page-header">
+      <header className="page-header" data-enter>
         <div className="titles">
           <p className="muted small">
-            {view === 'semana' ? `${formatShortDate(weekStart)} – ${formatShortDate(addDays(weekStart, 6))}` : 'Calendário'}
+            {view === 'semana' ? `${formatShortDate(weekStart)} – ${formatShortDate(addDays(weekStart, 6))}` : `Hoje é ${formatLongDate(today).toLowerCase()}`}
           </p>
           <h1 className="page-title">{view === 'semana' ? 'Semana' : formatMonthYear(month)}</h1>
         </div>
@@ -270,16 +270,16 @@ export function CalendarPage() {
               Semana
             </button>
           </div>
-          <div className="actions" style={{ flexWrap: 'nowrap', gap: 'var(--space-8)' }}>
-          <button type="button" className="btn icon" aria-label={view === 'semana' ? 'Semana anterior' : 'Mês anterior'} onClick={() => shift(-1)}>
-            <Icon name="chevronLeft" />
-          </button>
-          <button type="button" className="btn" onClick={goToday} disabled={isCurrent && isSameDay(selected, today)}>
-            Hoje
-          </button>
-          <button type="button" className="btn icon" aria-label={view === 'semana' ? 'Próxima semana' : 'Próximo mês'} onClick={() => shift(1)}>
-            <Icon name="chevronRight" />
-          </button>
+          <div className="stepper">
+            <button type="button" className="btn icon" aria-label={view === 'semana' ? 'Semana anterior' : 'Mês anterior'} onClick={() => shift(-1)}>
+              <Icon name="chevronLeft" />
+            </button>
+            <button type="button" className="btn" onClick={goToday} disabled={isCurrent && isSameDay(selected, today)}>
+              Hoje
+            </button>
+            <button type="button" className="btn icon" aria-label={view === 'semana' ? 'Próxima semana' : 'Próximo mês'} onClick={() => shift(1)}>
+              <Icon name="chevronRight" />
+            </button>
           </div>
           {hasConnection && (
             <button type="button" className="btn icon" aria-label="Atualizar eventos" onClick={refresh} disabled={loading}>
@@ -321,14 +321,14 @@ export function CalendarPage() {
                 const isToday = isSameDay(day, today)
                 return (
                   <div key={day.toISOString()}>
-                    <h3 className="day-label" style={isToday ? { color: 'var(--color-primary-text)' } : undefined}>
+                    <h3 className={`day-label${isToday ? ' today' : ''}`}>
                       {formatLongDate(day)}
                       {isToday ? ' · hoje' : ''}
                     </h3>
                     {dayEvents.length ? (
                       <EventList events={dayEvents} />
                     ) : (
-                      <p className="subtle small" style={{ padding: '0 8px' }}>
+                      <p className="subtle small day-empty">
                         {loading ? 'Carregando…' : 'Livre'}
                       </p>
                     )}

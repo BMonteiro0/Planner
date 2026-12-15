@@ -88,7 +88,7 @@ function NewCourseForm({ defaultStatus, autoFocus, onDone }: { defaultStatus: Co
         </label>
         <button type="submit" className="btn primary">
           <Icon name="plus" size={16} />
-          Adicionar
+          Adicionar curso
         </button>
       </form>
       {error && (
@@ -112,7 +112,7 @@ function CourseCard({ course }: { course: Course }) {
       </div>
 
       {course.status === 'wishlist' ? (
-        <p className="small muted">Na sua lista para fazer.</p>
+        <p className="small muted">Na sua lista. Comece quando quiser.</p>
       ) : (
         <label className="controls small muted">
           <span className="sr-only">Progresso de {course.title}</span>
@@ -157,7 +157,6 @@ function CourseCard({ course }: { course: Course }) {
           onClick={() => {
             if (window.confirm(`Remover "${course.title}"? Essa ação não pode ser desfeita.`)) removeCourse(course.id)
           }}
-          style={{ marginLeft: 'auto' }}
         >
           <Icon name="trash" size={16} />
         </button>
@@ -179,7 +178,7 @@ export function CoursesPage() {
 
   return (
     <>
-      <header className="page-header">
+      <header className="page-header" data-enter>
         <div className="titles">
           <p className="muted small">
             {courses.length} {courses.length === 1 ? 'curso cadastrado' : 'cursos cadastrados'}
@@ -191,8 +190,8 @@ export function CoursesPage() {
       </header>
 
       {sync.status === 'error' && (
-        <div className="alert" role="alert" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
-          <span style={{ flex: '1 1 240px' }}>{sync.message}</span>
+        <div className="alert alert-row" role="alert">
+          <span>{sync.message}</span>
           <button type="button" className="btn" onClick={() => void syncCourses()}>
             Tentar novamente
           </button>

@@ -100,11 +100,11 @@ export function HomePage() {
             <>
               <div>
                 <h3 className="day-label">Hoje</h3>
-                {upcomingToday.length ? <EventList events={upcomingToday} /> : <p className="subtle small" style={{ padding: '0 8px' }}>Nada pendente.</p>}
+                {upcomingToday.length ? <EventList events={upcomingToday} /> : <p className="subtle small day-empty">Nada pendente.</p>}
               </div>
               <div>
                 <h3 className="day-label">Amanhã</h3>
-                {upcomingTomorrow.length ? <EventList events={upcomingTomorrow} /> : <p className="subtle small" style={{ padding: '0 8px' }}>Agenda livre.</p>}
+                {upcomingTomorrow.length ? <EventList events={upcomingTomorrow} /> : <p className="subtle small day-empty">Agenda livre.</p>}
               </div>
             </>
           )}

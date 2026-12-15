@@ -57,7 +57,7 @@ export function Sidebar() {
 
       <div className="nav modules-nav">
         <span className="eyebrow">Módulos</span>
-        <NavLink to="/modulos" className="nav-link" style={{ border: '1px dashed var(--color-border-strong)' }}>
+        <NavLink to="/modulos" className="nav-link dashed">
           <Icon name="plus" size={16} />
           Adicionar módulo
         </NavLink>

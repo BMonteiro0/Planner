@@ -8,10 +8,10 @@ export function EventList({ events }: { events: CalendarEvent[] }) {
       {events.map((event) => (
         <li key={event.id} className="event-row">
           <span className="time">{event.allDay ? 'Dia' : formatTime(event.start)}</span>
-          <div style={{ minWidth: 0 }}>
+          <div className="event-body">
             <div className="title">
               {event.webUrl ? (
-                <a href={event.webUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                <a href={event.webUrl} target="_blank" rel="noreferrer" className="event-link">
                   {event.title}
                 </a>
               ) : (

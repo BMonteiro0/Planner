@@ -5,7 +5,7 @@ import { modules, upcomingModules } from '../modules/registry'
 export function ModulesPage() {
   return (
     <>
-      <header className="page-header">
+      <header className="page-header" data-enter>
         <div className="titles">
           <h1 className="page-title">Módulos</h1>
           <p className="muted">O Planner é feito de módulos. Os ativos aparecem no menu lateral.</p>
@@ -20,17 +20,33 @@ export function ModulesPage() {
           {modules
             .filter((m) => m.id !== 'home')
             .map((module) => (
-              <div key={module.id} className="empty" style={{ borderStyle: 'solid', borderColor: 'var(--color-border)' }}>
-                <span className="icon-tile">
-                  <Icon name={module.icon} size={20} />
-                </span>
-                <strong>{module.label}</strong>
-                {module.kind === 'internal' ? (
-                  <Link to={module.path}>Abrir</Link>
-                ) : (
-                  <span>{module.url ? 'Atalho para outro app' : module.hint}</span>
-                )}
-              </div>
+              module.kind === 'internal' ? (
+                <Link key={module.id} to={module.path} className="module-tile linked">
+                  <span className="icon-tile">
+                    <Icon name={module.icon} size={20} />
+                  </span>
+                  <strong>{module.label}</strong>
+                  <span className="tile-action">Abrir {module.label.toLowerCase()}</span>
+                </Link>
+              ) : module.url ? (
+                <a key={module.id} href={module.url} target="_blank" rel="noreferrer" className="module-tile linked">
+                  <span className="icon-tile">
+                    <Icon name={module.icon} size={20} />
+                  </span>
+                  <strong>{module.label}</strong>
+                  <span className="tile-action">
+                    Abrir app financeiro <Icon name="external" size={14} />
+                  </span>
+                </a>
+              ) : (
+                <div key={module.id} className="module-tile">
+                  <span className="icon-tile">
+                    <Icon name={module.icon} size={20} />
+                  </span>
+                  <strong>{module.label}</strong>
+                  <span>{module.hint}</span>
+                </div>
+              )
             ))}
         </div>
       </section>
@@ -41,7 +57,7 @@ export function ModulesPage() {
         </h2>
         <div className="module-grid">
           {upcomingModules.map((module) => (
-            <div key={module.title} className="empty">
+            <div key={module.title} className="module-tile upcoming">
               <span className="badge">Em breve</span>
               <strong>{module.title}</strong>
               {module.description}
