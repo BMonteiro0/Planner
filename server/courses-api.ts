@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
-import type { IncomingMessage, ServerResponse } from 'node:http'
 import { join, resolve } from 'node:path'
 import type { Connect, Plugin } from 'vite'
+import { HttpError, readJson, send } from './http.ts'
 
 /**
  * API dos cursos, servida pelo próprio Vite (npm run dev e npm start).
@@ -26,16 +26,6 @@ type Course = {
 }
 
 const statuses: CourseStatus[] = ['doing', 'wishlist', 'done']
-const maxBody = 1024 * 1024
-
-class HttpError extends Error {
-  readonly status: number
-  constructor(status: number, message: string) {
-    super(message)
-    this.status = status
-  }
-}
-
 function optionalText(value: unknown, max: number): string | undefined {
   if (value === undefined || value === null || value === '') return undefined
   if (typeof value !== 'string' || value.length > max) throw new HttpError(400, 'Campo de texto inválido.')
@@ -124,37 +114,6 @@ function createStore(dataDir: string) {
   }
 }
 
-function readBody(req: IncomingMessage): Promise<unknown> {
-  return new Promise((resolveBody, reject) => {
-    let size = 0
-    const chunks: Buffer[] = []
-    req.on('data', (chunk: Buffer) => {
-      size += chunk.length
-      if (size > maxBody) {
-        reject(new HttpError(413, 'Requisição grande demais.'))
-        req.destroy()
-        return
-      }
-      chunks.push(chunk)
-    })
-    req.on('end', () => {
-      try {
-        resolveBody(chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : null)
-      } catch {
-        reject(new HttpError(400, 'JSON inválido.'))
-      }
-    })
-    req.on('error', reject)
-  })
-}
-
-function send(res: ServerResponse, status: number, data: unknown) {
-  res.statusCode = status
-  res.setHeader('Content-Type', 'application/json; charset=utf-8')
-  res.setHeader('Cache-Control', 'no-store')
-  res.end(JSON.stringify(data))
-}
-
 export function coursesApi(): Plugin {
   let store: ReturnType<typeof createStore>
 
@@ -171,12 +130,12 @@ export function coursesApi(): Plugin {
       }
       if (rest === '/import') {
         if (method !== 'POST') throw new HttpError(405, 'Método não permitido.')
-        const body = (await readBody(req)) as { courses?: unknown }
+        const body = (await readJson(req)) as { courses?: unknown }
         if (!Array.isArray(body?.courses) || body.courses.length > 1000) throw new HttpError(400, 'Lista inválida.')
         return send(res, 200, { courses: await store.importAll(body.courses.map((c) => validate(c))) })
       }
       const id = decodeURIComponent(rest.slice(1))
-      if (method === 'PUT') return send(res, 200, { course: await store.upsert(validate(await readBody(req), id)) })
+      if (method === 'PUT') return send(res, 200, { course: await store.upsert(validate(await readJson(req), id)) })
       if (method === 'DELETE') {
         await store.remove(id)
         return send(res, 200, { ok: true })

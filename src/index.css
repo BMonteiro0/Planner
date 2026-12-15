@@ -1091,3 +1091,180 @@ a:hover {
     text-align: center;
   }
 }
+
+/* ---------- Aulas ---------- */
+.class-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.class-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: var(--space-16);
+  align-items: start;
+  padding: var(--space-12) var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+.class-row:first-child {
+  border-top: 0;
+}
+.class-row.past {
+  opacity: 0.55;
+}
+.class-row.now {
+  border-radius: var(--radius-8);
+  background: var(--color-surface-hover);
+  box-shadow: inset 2px 0 0 var(--color-primary-soft);
+}
+.class-row.now + .class-row {
+  border-top-color: transparent;
+}
+.class-time {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: var(--text-14);
+  color: var(--color-text-strong);
+}
+.class-time .end {
+  font-size: var(--text-12);
+  color: var(--color-text-subtle);
+}
+.class-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.class-subject {
+  color: var(--color-text-strong);
+}
+.class-room {
+  font-size: var(--text-14);
+  color: var(--color-text);
+}
+.class-meta {
+  font-size: var(--text-12);
+  color: var(--color-text-subtle);
+}
+.badge.state-now {
+  border-color: var(--color-primary-soft);
+  color: var(--color-primary-text);
+}
+
+.week-table-wrap {
+  overflow-x: auto;
+}
+.week-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--text-14);
+}
+.week-table th,
+.week-table td {
+  padding: var(--space-12);
+  border-top: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.week-table thead th {
+  border-top: 0;
+  padding-top: 0;
+  font-size: var(--text-12);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-text-subtle);
+}
+.week-table thead th:first-child {
+  width: 72px;
+}
+.week-table thead th.today {
+  color: var(--color-primary-text);
+}
+.week-table td.today {
+  background: rgba(155, 135, 214, 0.06);
+}
+.week-table .slot {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--color-text-strong);
+}
+.week-table .slot span {
+  display: block;
+  font-size: var(--text-12);
+  color: var(--color-text-subtle);
+}
+.cell-class {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cell-class strong {
+  font-weight: 500;
+  color: var(--color-text-strong);
+}
+.cell-class span {
+  color: var(--color-text-muted);
+}
+.cell-class .kind {
+  font-size: var(--text-12);
+  color: var(--color-text-subtle);
+}
+.week-table .free {
+  color: #5c5c5c;
+}
+.week-days {
+  display: none;
+}
+@media (max-width: 760px) {
+  .week-table-wrap {
+    display: none;
+  }
+  .week-days {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.class-edit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.class-edit {
+  display: grid;
+  grid-template-columns: minmax(200px, 2fr) minmax(130px, 0.8fr) minmax(190px, 1.1fr) minmax(200px, 1.4fr) minmax(120px, 0.8fr) auto;
+  gap: var(--space-12);
+  align-items: end;
+  padding: var(--space-16) 0;
+  border-top: 1px solid var(--color-border);
+}
+.class-edit:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+@media (max-width: 1240px) {
+  .class-edit {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+  .class-edit .wide {
+    grid-column: 1 / -1;
+  }
+}
+.editor-actions {
+  justify-content: flex-end;
+}
+.file-btn:focus-within {
+  outline: 2px solid var(--color-primary-text);
+  outline-offset: 2px;
+}
+.file-btn.busy {
+  opacity: 0.7;
+  cursor: progress;
+}

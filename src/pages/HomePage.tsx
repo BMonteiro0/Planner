@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ClassList } from '../components/ClassList'
 import { EventList } from '../components/EventList'
 import { Icon } from '../components/Icon'
 import { config } from '../config'
 import { useCalendar, useEvents } from '../features/calendar/CalendarContext'
+import { classStates, classesOn, nextClassDay, weekdayNames } from '../features/classes/schedule'
+import { useClasses } from '../features/classes/store'
 import { useCourses } from '../features/courses/store'
 import { addDays, dayKey, formatLongDate, formatWeekdayShort, greeting, isSameDay, startOfDay, startOfWeek } from '../lib/dates'
 
@@ -26,6 +29,11 @@ export function HomePage() {
   const upcomingToday = events.filter((e) => isSameDay(e.start, today) && (e.allDay || e.end > now))
   const upcomingTomorrow = events.filter((e) => isSameDay(e.start, tomorrow))
   const daysWithEvents = new Set(events.map((e) => dayKey(e.start)))
+
+  const classes = useClasses()
+  const classesToday = classesOn(classes, now.getDay())
+  const classState = classStates(classesToday, now)
+  const nextClasses = classesToday.length ? null : nextClassDay(classes, now)
 
   const courses = useCourses()
   const doing = courses
@@ -129,6 +137,35 @@ export function HomePage() {
         </section>
 
         <div className="col-narrow">
+          <section className="card" aria-labelledby="aulas-t">
+            <div className="card-head">
+              <h2 id="aulas-t" className="card-title">
+                {classesToday.length || !nextClasses ? 'Aulas de hoje' : `Aulas · ${weekdayNames[nextClasses.date.getDay()].toLowerCase()}`}
+              </h2>
+              <Link to="/aulas" className="text-link">
+                Ver grade
+              </Link>
+            </div>
+            {classes.length === 0 ? (
+              <div className="empty">
+                <strong>Nenhuma grade cadastrada</strong>
+                Envie o PDF ou uma foto da sua grade para ver as aulas do dia aqui.
+                <Link to="/aulas" className="btn">
+                  Importar grade
+                </Link>
+              </div>
+            ) : classesToday.length ? (
+              <ClassList classes={classesToday} states={classState} />
+            ) : nextClasses ? (
+              <>
+                <p className="subtle small">Sem aulas hoje. As próximas:</p>
+                <ClassList classes={nextClasses.classes} />
+              </>
+            ) : (
+              <p className="subtle small">Sem aulas hoje.</p>
+            )}
+          </section>
+
           <section className="card" aria-labelledby="cursos-t">
             <div className="card-head">
               <h2 id="cursos-t" className="card-title">

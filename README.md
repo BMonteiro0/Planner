@@ -42,13 +42,16 @@ tailscale serve status    # mostra o endereço https://<nome-do-pc>.<tailnet>.ts
 
 | Módulo | Situação |
 | --- | --- |
-| Início | Agenda de hoje e amanhã, semana, cursos em andamento, atalho financeiro |
+| Início | Agenda de hoje e amanhã, aulas do dia, semana, cursos em andamento, atalho financeiro |
 | Calendário | Visão de mês (com painel do dia) e de semana; conecta Microsoft (Teams/Outlook) e Google Calendar, somente leitura |
+| Aulas | Grade da faculdade: aulas de hoje (com a atual e a próxima), grade da semana, importação por PDF ou foto e edição |
 | Cursos | Cadastro, abas Em andamento / Quero fazer / Concluídos, progresso de 0 a 100% |
 | Financeiro | Link para o seu app, definido em `VITE_FINANCE_URL` |
 | Módulos | Lista dos módulos ativos e dos próximos |
 
 Os cursos ficam salvos neste PC, em `data/courses.json` (fora do git), pela API `/api/courses` que o próprio Vite serve em `npm run dev` e `npm start` (`server/courses-api.ts`). Assim o PC e o celular veem a mesma lista. A cada gravação a versão anterior fica em `data/courses.backup.json`. Os calendários são lidos ao vivo, direto da Microsoft e do Google.
+
+A grade de aulas fica em `data/classes.json` (`server/classes-api.ts`). Para importar, envie o PDF da tela de horários do Sistema Alunos ou uma foto/print dela: o PDF é lido pelo texto (`pdfjs-dist`) e a foto por OCR (`tesseract.js`, com o idioma português vindo de `node_modules`, sem nada sair do PC). O texto é interpretado em `server/classes-parser.ts`, e você confere e corrige as aulas antes de salvar. Os horários do dia são 7:15–8:45, 9:00–10:30 e 10:45–12:15; o local `CAMPUS I A-02 BL-D SL-101` aparece como "Bloco D · Sala 101 / Campus I · Área 02".
 
 ## Configurando a sincronização de calendários
 
@@ -84,8 +87,12 @@ src/
   pages/                     uma página por módulo
   features/calendar/         contexto, tipos e provedores (microsoft.ts, google.ts)
   features/courses/store.ts  dados dos cursos (cliente da API)
-server/courses-api.ts        API dos cursos, grava em data/courses.json
-  components/                Sidebar, Icon, EventList
+  features/classes/          grade de aulas: horários, formatação do local e cliente da API
+  components/                Sidebar, Icon, EventList, ClassList
+server/
+  courses-api.ts             API dos cursos, grava em data/courses.json
+  classes-api.ts             API das aulas, grava em data/classes.json e lê PDF/foto
+  classes-parser.ts          interpreta o texto da grade (PDF ou OCR)
   index.css                  tokens de design e estilos
 redirect.html                página de retorno do login da Microsoft
 ```

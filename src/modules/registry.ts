@@ -13,6 +13,7 @@ export type PlannerModule =
 export const modules: PlannerModule[] = [
   { id: 'home', label: 'Início', icon: 'home', kind: 'internal', path: '/' },
   { id: 'calendar', label: 'Calendário', icon: 'calendar', kind: 'internal', path: '/calendario' },
+  { id: 'classes', label: 'Aulas', icon: 'book', kind: 'internal', path: '/aulas' },
   { id: 'courses', label: 'Cursos', icon: 'courses', kind: 'internal', path: '/cursos' },
   {
     id: 'finance',
