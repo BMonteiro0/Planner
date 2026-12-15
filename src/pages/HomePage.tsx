@@ -225,10 +225,7 @@ export function HomePage() {
               </>
             ) : (
               <>
-                <p className="muted small">
-                  Informe o endereço do seu app financeiro em <code className="mono">VITE_FINANCE_URL</code> no arquivo{' '}
-                  <code className="mono">.env.local</code> para ativar este atalho.
-                </p>
+                <p className="muted small">O Leaf ainda não está online. O atalho aparece aqui quando ele estiver no ar.</p>
                 <button type="button" className="btn block" disabled>
                   Abrir app financeiro
                   <Icon name="external" size={14} />

@@ -21,7 +21,7 @@ export const modules: PlannerModule[] = [
     icon: 'wallet',
     kind: 'external',
     url: config.financeUrl,
-    hint: 'Defina VITE_FINANCE_URL no arquivo .env.local para ativar este atalho.',
+    hint: 'O Leaf ainda não está online. O atalho aparece aqui quando ele estiver no ar.',
   },
 ]
 
